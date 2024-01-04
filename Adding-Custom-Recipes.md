@@ -1,3 +1,1 @@
-# H1
-## H2
-### H3
+Whether you are developing your own datapack with custom items, or simply want smithing recipes for some other items. You may want to create your own smithing recipes. Luckily, VoxelSmith was developed with this in mind. This guide will teach you how to create a datapack adding your own custom smithing recipes to VoxelSmith!
