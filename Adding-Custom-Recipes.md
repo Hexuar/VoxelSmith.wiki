@@ -55,6 +55,7 @@ Once you've created the texture and model for the item, it's time to make a loot
 }
 ```
 The lore is there to tell players how to craft your item from this component. In my case I've filled in **1 Quarterstaff** since that is the item I want to combine with the axe head in order to craft the axe.
+
 The tag `voxelsmith:{crafting_item:1b}` is important for later.
 
 ### Creating the 3D Model
