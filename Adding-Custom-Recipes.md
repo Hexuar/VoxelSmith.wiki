@@ -2,7 +2,11 @@ Whether you are developing your own datapack with custom items, or simply want s
 
 This guide does expect that you have some amount of experience with data- and resourcepacks. If you fell like you need to learn more about this, there are plenty of tutorials on youtube.
 
-### Choosing your item
+
+
+
+
+## Choosing your item
 ![iron_dane_axe_showcase](https://github.com/Hexuar/VoxelSmith/assets/97542759/5f98c065-2747-4aa9-a2a2-e9a94167871a)
 
 For this guide I'm going to be creating a custom smithing recipe for a custom item: the **Iron Dane Axe** shown above. However, I don't intend on creating a recipe for the entire axe, that would be silly. Instead I'm going to be adding an **Iron Dane Axe Head** item to serve as a crafting component.
@@ -58,4 +62,107 @@ The lore is there to tell players how to craft your item from this component. In
 
 The tag `voxelsmith:{crafting_item:1b}` is important for later.
 
-### Creating the 3D Model
+
+
+
+
+## Creating the 3D Model
+
+Next up you will need to create a smithing shape for the item. This is most easily done by simply placing down some metal on an anvil and shaping it with a hammer until you're happy with it. This shape doesn't have to match the shape of the item, but it is recommended to do so if possible.
+
+![dane_axe_head_model](https://github.com/Hexuar/VoxelSmith/assets/97542759/da15cec4-8f99-47ef-b03e-cd75fc66da5e)
+
+To access the model data, run the command `/data get storage voxelsmith:input shape` and copy the output in the game log at `.minecraft/logs/latest.log`. The output will be a list of coordinates looking something like the following.
+
+![dane_axe_head_model_data](https://github.com/Hexuar/VoxelSmith/assets/97542759/494d3f27-023a-4c21-86b0-36a887ab6de9)
+
+Keep the shape you've created in the world for now, as it will come in handy when testing.
+
+
+
+
+
+## Adding the Recipe
+
+Next up you will need to add the model data you just copied to a recipe. Create a new function file in your datapack (I like to call it `load_recipes`, but you can call it whatever you like), now add the following code:
+
+```
+function voxelsmith:add_recipe {recipe:{name:"medieval_armory:dane_axe_head",shape:[],\
+metals:[{item:{id:"minecraft:iron_ingot",Count:1b},output:"medieval_armory:smithing/iron_dane_axe_head"}]}}
+```
+
+Paste the copied model data into the shape property. Then set the name to whatever you like. I like to use my namespace first, but this name is purely for keeping track of which recipe is which.
+
+The metals property is a list of different outputs depending on what metal is used. I've only gone for iron, but you can add more variants by adding new objects to the list, setting the id to the ingot type (copper, gold, iron or netherite), and setting the output to the relevant loot table for that variant. I've set the loot table to the **Iron Dane Axe Head**, as that is the only type I've got.
+
+To add your recipe, create a new directory named `voxelsmith` to your datapack and add the following function tag json file at `voxelsmith/tags/functions`, containing the link to your newly created function.
+
+```JSON
+{
+    "values": [
+        "medieval_armory:load_recipes"
+    ]
+}
+```
+
+At this point the recipe should be working, so we can test it by reloading and updating the shape by moving a voxel back and forth with the hammer. Once you've moved the voxel back into position, the shape should dissapear and the item specified in the loot table should be dropped.
+
+
+
+
+
+## Adding the blueprint
+
+Having a functioning recipe is nice, but without a blueprint it will be very painful to recreate. Thankfully, making a blueprint is quite simple. All you will need to do is add a blueprint item texture and model and give it a loot table looking something like this:
+
+```JSON
+{
+    "pools": [
+      {
+        "rolls": 1,
+        "entries": [
+          {
+            "type": "minecraft:item",
+            "name": "minecraft:command_block",
+            "functions": [
+              {
+                "function": "minecraft:set_name",
+                "name": {
+                  "text": "Dane Axe Head Blueprint",
+                  "italic": false,
+                  "color": "white"
+                }
+              },
+              {
+                "function": "minecraft:set_lore",
+                "lore": [
+                  {
+                    "text": "Requires 3 Ingots",
+                    "color": "gray",
+                    "italic": false
+                  }
+                ]
+              },
+              {
+                "function": "minecraft:set_nbt",
+                "tag": "{CustomModelData:2221901,voxelsmith:{blueprint:1b}}"
+              },
+              {
+                "function": "minecraft:set_nbt",
+                "tag": "{voxelsmith:{origin:{x:3, y:0, z:3}}}"
+              },
+              {
+                "function": "minecraft:set_nbt",
+                "tag": "{voxelsmith:{shape:[{y: 0, z: 1, x: 0}, {y: 0, z: 0, x: 1}, {y: 0, z: 1, x: 1}, {y: 0, z: 2, x: 1}, {y: 0, z: 0, x: 2}, {y: 0, z: 1, x: 2}, {y: 0, z: 2, x: 2}, {y: 0, z: 3, x: 2}, {y: 0, z: 1, x: 3}, {y: 0, z: 2, x: 3}, {y: 0, z: 3, x: 3}, {y: 0, z: 4, x: 3}, {y: 0, z: 2, x: 4}, {y: 0, z: 3, x: 4}, {y: 0, z: 4, x: 4}, {y: 0, z: 5, x: 4}, {y: 0, z: 6, x: 4}, {y: 0, z: 2, x: 5}, {y: 0, z: 3, x: 5}, {y: 0, z: 4, x: 5}, {y: 0, z: 5, x: 5}, {y: 0, z: 6, x: 5}, {y: 0, z: 7, x: 5}, {y: 0, z: 8, x: 5}, {y: 0, z: 9, x: 5}, {y: 0, z: 1, x: 6}, {y: 0, z: 2, x: 6}, {y: 0, z: 3, x: 6}, {y: 0, z: 4, x: 6}, {y: 0, z: 5, x: 6}, {y: 0, z: 6, x: 6}, {y: 0, z: 7, x: 6}, {y: 0, z: 8, x: 6}, {y: 0, z: 1, x: 7}, {y: 0, z: 2, x: 7}, {y: 0, z: 3, x: 7}, {y: 0, z: 4, x: 7}, {y: 0, z: 5, x: 7}, {y: 0, z: 6, x: 7}, {y: 0, z: 7, x: 7}, {y: 0, z: 0, x: 8}, {y: 0, z: 1, x: 8}, {y: 0, z: 2, x: 8}, {y: 0, z: 3, x: 8}, {y: 0, z: 4, x: 8}, {y: 0, z: 5, x: 8}, {y: 0, z: 0, x: 9}, {y: 0, z: 1, x: 9}, {y: 0, z: 2, x: 9}, {y: 0, z: 3, x: 9}]}}"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+```
+
+Edit the item lore to reflect the amount of ingots needed to create the shape and set the shape to the model data you copied earlier.
+
+The origin data represents where on the anvil the model will be placed. Change this around until the model is as centered as possible.
