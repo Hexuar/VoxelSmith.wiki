@@ -195,5 +195,3 @@ loot spawn ~ ~ ~ loot medieval_armory:iron_dane_axe
 ```
 
 This function has a line killing each crafting item except for the last one specified in the `ground_recipes/tick` function and then spawns the crafted item.
-
-## 
