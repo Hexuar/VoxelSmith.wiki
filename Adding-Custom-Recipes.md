@@ -93,7 +93,7 @@ metals:[{item:{id:"minecraft:iron_ingot",Count:1b},output:"medieval_armory:smith
 
 Paste the copied model data into the shape property. Then set the name to whatever you like. I like to use my namespace first, but this name is purely for keeping track of which recipe is which.
 
-The metals property is a list of different outputs depending on what metal is used. I've only gone for iron, but you can add more variants by adding new objects to the list, setting the id to the ingot type (copper, gold, iron or netherite), and setting the output to the relevant loot table for that variant. I've set the loot table to the **Iron Dane Axe Head**, as that is the only type I've got.
+The metals property is a list of different outputs depending on what metal is used. I've only gone for iron, but you can add more variants by adding new objects to the list, setting the id to the ingot type (copper, gold, iron or netherite), and setting the output to the relevant loot table for that variant. I've set the loot table to that of the **Iron Dane Axe Head**, as that is the only type I've got.
 
 To add your recipe, create a new directory named `voxelsmith` to your datapack and add the following function tag json file at `voxelsmith/tags/functions`, containing the link to your newly created function.
 
