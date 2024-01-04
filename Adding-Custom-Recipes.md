@@ -173,4 +173,27 @@ The origin data represents where on the anvil the model will be placed. Change t
 
 ## Adding the Crafting Recipe
 
-Now that everything else is done, the last step will be to make a ground crafting recipe for finally creating your item.
+Now that everything else is done, the last step will be to make a ground crafting recipe for finally creating your item. Firstly, create a new folder in your functions folder. I like to call it `ground_recipes`. Then add a function called something like `tick` which will check if the recipe conditions are satisfied every 5 ticks, containing a line for each recipe, checking if all the ingredients are present:
+
+```
+execute as @e[type=item,nbt={Item:{Count:1b,tag:{medieval_armory:{iron_dane_axe_head:1b}}}},limit=1] at @s if block ~ ~-1 ~ anvil\
+as @e[type=item,nbt={Item:{Count:1b,tag:{medieval_armory:{quarterstaff:1b}}}},distance=..1,sort=nearest,limit=1]\
+run function medieval_armory:ground_recipes/iron_dane_axe
+```
+
+
+
+Then add another function to the `ground_recipes` folder containing code for when the recipe is satisfied. I'm going to call it `iron_dane_axe.mcfunction`.
+
+```
+execute store result score #passed voxelsmith.value run function voxelsmith:ground_recipes/generic/anvil
+execute if score #passed voxelsmith.value matches 0 run return 0
+
+kill @e[type=item,sort=nearest,limit=1,nbt={Item:{tag:{medieval_armory:{iron_dane_axe_head:1b}},Count:1b}}]
+
+loot spawn ~ ~ ~ loot medieval_armory:iron_dane_axe
+```
+
+This function has a line killing each crafting item except for the last one specified in the `ground_recipes/tick` function and then spawns the crafted item.
+
+## 
