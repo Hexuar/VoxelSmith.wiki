@@ -165,6 +165,8 @@ Having a functioning recipe is nice, but without a blueprint it will be very pai
 
 Edit the item lore to reflect the amount of ingots needed to create the shape and set the shape to the model data you copied earlier.
 
+Replace the shape data with the shape data of your 3D model.
+
 The origin data represents where on the anvil the model will be placed. Change this around until the model is as centered as possible.
 
 
