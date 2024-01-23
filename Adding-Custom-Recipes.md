@@ -86,9 +86,8 @@ Keep the shape you've created in the world for now, as it will come in handy whe
 
 Next up you will need to add the model data you just copied to a recipe. Create a new function file in your datapack (I like to call it `load_recipes`, but you can call it whatever you like), now add the following code:
 
-```
-function voxelsmith:add_recipe {recipe:{name:"medieval_armory:dane_axe_head",shape:[],\
-metals:[{item:{id:"minecraft:iron_ingot",Count:1b},output:"medieval_armory:smithing/iron_dane_axe_head"}]}}
+```MCFUNCTION
+function voxelsmith:add_recipe {recipe:{name:"medieval_armory:dane_axe_head",shape:[],metals:[{item:{id:"minecraft:iron_ingot",Count:1b},output:"medieval_armory:smithing/iron_dane_axe_head"}]}}
 ```
 
 Paste the copied model data into the shape property. Then set the name to whatever you like. I like to use my namespace first, but this name is purely for keeping track of which recipe is which.
@@ -175,25 +174,22 @@ The origin data represents where on the anvil the model will be placed. Change t
 
 ## Adding the Crafting Recipe
 
-Now that everything else is done, the last step will be to make a ground crafting recipe for finally creating your item. Firstly, create a new folder in your functions folder. I like to call it `ground_recipes`. Then add a function called something like `tick` which will check if the recipe conditions are satisfied every 5 ticks, containing a line for each recipe, checking if all the ingredients are present:
+Now that everything else is done, the last step will be to make a ground crafting recipe for finally creating your item as well as its blueprint. To do this, add the following lines to your `load_recipes` folder
 
-```
-execute as @e[type=item,nbt={Item:{Count:1b,tag:{medieval_armory:{iron_dane_axe_head:1b}}}},limit=1] at @s if block ~ ~-1 ~ anvil\
-as @e[type=item,nbt={Item:{Count:1b,tag:{medieval_armory:{quarterstaff:1b}}}},distance=..1,sort=nearest,limit=1]\
-run function medieval_armory:ground_recipes/iron_dane_axe
-```
+```MCFUNCTION
+function voxelsmith:add_ground_recipe {recipe:{ingredients:[{tag:{medieval_armory:{wooden_dane_axe:1b}},Count:1b},{id:"minecraft:paper",Count:1b},{id:"minecraft:ink_sac",Count:1b}],output:"medieval_armory:blueprint/dane_axe_head",block:"minecraft:crafting_table",sound:"ui.cartography_table.take_result"}}
 
-
-
-Then add another function to the `ground_recipes` folder containing code for when the recipe is satisfied. I'm going to call it `iron_dane_axe.mcfunction`.
-
-```
-execute store result score #passed voxelsmith.value run function voxelsmith:ground_recipes/generic/anvil
-execute if score #passed voxelsmith.value matches 0 run return 0
-
-kill @e[type=item,sort=nearest,limit=1,nbt={Item:{tag:{medieval_armory:{iron_dane_axe_head:1b}},Count:1b}}]
-
-loot spawn ~ ~ ~ loot medieval_armory:iron_dane_axe
+function voxelsmith:add_ground_recipe {recipe:{ingredients:[{tag:{medieval_armory:{iron_dane_axe_head:1b}},Count:1b},{tag:{medieval_armory:{quarterstaff:1b}},Count:1b}],output:"medieval_armory:iron_dane_axe",block:"minecraft:anvil",sound:"block.anvil.use"}}
 ```
 
-This function has a line killing each crafting item except for the last one specified in the `ground_recipes/tick` function and then spawns the crafted item.
+These are two pieces of recipe data, one for the blueprint, and one for the axe. 
+
+
+`ingredients` is an array containing all the ingredient items,
+`output` is the output item or loot table,
+`block` is the block the items need to be on and
+`sound` is the sound played at the completion of the recipe.
+
+
+
+
