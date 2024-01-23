@@ -172,7 +172,7 @@ The origin data represents where on the anvil the model will be placed. Change t
 
 
 
-## Adding the Crafting Recipe
+## Adding the Crafting Recipes
 
 Now that everything else is done, the last step will be to make a ground crafting recipe for finally creating your item as well as its blueprint. To do this, add the following lines to your `load_recipes` folder
 
