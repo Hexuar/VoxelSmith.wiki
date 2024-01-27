@@ -104,7 +104,9 @@ To add your recipe, create a new directory named `voxelsmith` to your datapack a
 }
 ```
 
-At this point the recipe should be working, so we can test it by reloading and updating the shape by moving a voxel back and forth with the hammer. Once you've moved the voxel back into position, the shape should dissapear and the item specified in the loot table should be dropped.
+At this point the recipe should be working. Enable debug load messages by running `/scoreboard players set #debug voxelsmith.value 1`(set to 0 to reset) and reload. You should see your recipe id in the list of loaded recipes. 
+
+Now try updating the shape by moving a voxel back and forth with the hammer. Once you've moved the voxel back into position, the shape should dissapear and the item specified in the loot table should be dropped.
 
 
 
