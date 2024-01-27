@@ -87,10 +87,10 @@ Keep the shape you've created in the world for now, as it will come in handy whe
 Next up you will need to add the model data you just copied to a recipe. Create a new function file in your datapack (I like to call it `load_recipes`, but you can call it whatever you like), now add the following code:
 
 ```MCFUNCTION
-function voxelsmith:add_recipe {recipe:{name:"medieval_armory:dane_axe_head",shape:[],metals:[{item:{id:"minecraft:iron_ingot",Count:1b},output:"medieval_armory:smithing/iron_dane_axe_head"}]}}
+function voxelsmith:add_recipe {id:"medieval_armory:dane_axe_head",recipe:{shape:[],metals:[{item:{id:"minecraft:iron_ingot",Count:1b},output:"medieval_armory:smithing/iron_dane_axe_head"}]}}
 ```
 
-Paste the copied model data into the shape property. Then set the name to whatever you like. I like to use my namespace first, but this name is purely for keeping track of which recipe is which.
+Paste the copied model data into the shape property. Then set the id to whatever you like. I like to use my namespace first, but it is purely for keeping track of which recipe is which.
 
 The metals property is a list of different outputs depending on what metal is used. I've only gone for iron, but you can add more variants by adding new objects to the list, setting the id to the ingot type (copper, gold, iron or netherite), and setting the output to the relevant loot table for that variant. I've set the loot table to that of the **Iron Dane Axe Head**, as that is the only type I've got.
 
