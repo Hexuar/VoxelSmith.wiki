@@ -1,6 +1,6 @@
 Whether you are developing your own datapack with custom items, or simply want smithing recipes for some other items. You may want to create your own smithing recipes. Luckily, VoxelSmith was developed with this in mind. This guide will teach you how to create a datapack adding your own custom smithing recipes to VoxelSmith!
 
-This guide does expect that you have some amount of experience with data- and resourcepacks. If you fell like you need to learn more about this, there are plenty of tutorials on youtube.
+This guide does expect that you have some amount of experience with data- and resourcepacks. If you feel like you need to learn more about this, there are plenty of tutorials on youtube.
 
 
 
