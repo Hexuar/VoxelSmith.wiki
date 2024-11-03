@@ -6,7 +6,7 @@ This guide does expect that you have some amount of experience with data- and re
 Adding materials is really simple. All you have to do is create a new function in which to load all your materials (I like to call it load_materials, but you can name it whatever you like) and add the following command
 
 ```MCFUNCTION
-function voxelsmith:add_material {id:"test:emerald",material:{item:{id:"minecraft:emerald"},type:0,color_palette:[8582829,4322180,1564002,1557828,1748533,1873961]}}
+function voxelsmith:add_material {id:"namespace:emerald",material:{item:{id:"minecraft:emerald"},type:0,color_palette:[8582829,4322180,1564002,1557828,1748533,1873961]}}
 ```
 `id` is the unique identifier for your material. I recommend prefixing it with your namespace ("test:" in this case),
 `material` is the item to use for your material,
