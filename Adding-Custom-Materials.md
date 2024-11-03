@@ -13,4 +13,15 @@ function voxelsmith:add_material {id:"test:emerald",material:{item:{id:"minecraf
 `type` can either be 0 or 1 and specifies if the item should be heated or not and
 `color_palette` specifies the voxel colors to use if the item is not heated.
 
+Now, add this function to the `voxelsmith:tags/function/load_materials.json` function tag like so
+
+```JSON
+{
+    "values": [
+        "namespace:load_materials"
+    ]
+}
+```
+
+
 The only other thing you need to do is to specify whether to use the material for smithing or knapping, which is done by simply adding the item id to either `voxelsmith:tags/item/knapping_materials.json` or `voxelsmith:tags/item/smithing_materials.json`.
